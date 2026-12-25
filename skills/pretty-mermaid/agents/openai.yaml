@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pretty Mermaid"
+  short_description: "Add styled Mermaid diagrams to Markdown documents."
+  default_prompt: "Use $pretty-mermaid to add a diagram of this workflow to the current document in the language of our conversation."

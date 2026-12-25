@@ -1,0 +1,25 @@
+/* Linework uses neutral card backgrounds and colors each header by role. */
+.linework .card { padding:0 0 16px; min-height:0; border-radius:5px; box-shadow:none; border:1.5px solid color-mix(in srgb,var(--tone) 60%,var(--border)) }
+.linework .meta { padding:7px 13px; border-radius:3px 3px 0 0; background:var(--tone) }
+.linework .badge { gap:8px; font-size:14px; font-weight:700; color:var(--bg) }
+.linework .badge i { width:17px; height:17px; border-radius:0; color:var(--bg); background:transparent }
+.linework .badge svg { width:100%; height:100%; stroke-width:2.25 }
+.linework .meta > span + span { color:var(--bg); font-family:Menlo,Consolas,monospace; font-size:12px }
+.linework .card.solo { padding:0 }
+.linework .card.compact { padding:12px 14px; border-left:4px solid var(--tone) }
+.linework .card.compact .badge i { color:var(--tone) }
+.linework .card.compact :is(strong,p) { margin-left:0; margin-right:0 }
+.linework .meta + p { margin-top:12px }
+.linework .card strong { margin:13px 14px 0; font-size:18px; font-weight:700 }
+.linework .card p { margin:5px 14px 0; font-size:14.5px }
+.linework .card.hit { border-color:var(--tone); box-shadow:0 0 0 2px var(--tone) }
+.linework .card.off { border-style:dashed; border-color:var(--muted) }
+.linework .lane .card, .linework.lane .card { min-height:0 }
+.linework .endpoint { border:1.5px solid color-mix(in srgb,var(--tone) 60%,var(--border)); border-radius:5px; padding:6px 13px; font-size:15px }
+.linework .message-label b { border-radius:0; font-weight:600 }
+.linework .branch { --radius:5px }
+.linework .branch b { border-radius:4px }
+.linework .tint { border-radius:0 }
+.linework .react-flow__controls, .linework .react-flow__minimap { border-radius:4px; box-shadow:none }
+.linework .card:hover, .linework .selected .card { border-color:var(--tone); box-shadow:0 0 0 2px var(--tone) }
+.linework .lane .card:hover, .linework .selected .lane .card { border-color:var(--tone) }

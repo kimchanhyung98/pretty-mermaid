@@ -1,0 +1,8 @@
+flowchart TD
+    %% id: review
+    accTitle: Review the evidence
+    accDescr: Save only verified claims in the notes and flag questions that need more evidence.
+    A["Start | Select a source | Document or code"]:::hit --> B["Task | Gather evidence | Record the source version.<br>For a document, note the page.<br>For code, note the file and function."]
+    B --> C["Decision | Does it match the source? | Check numbers and quotes"]
+    C -->|"Yes"| D["Result | Save the note | Cite the reviewed version"]
+    C -->|"Unverified"| E["Issue | Missing evidence | Record a follow-up question"]

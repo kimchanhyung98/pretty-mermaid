@@ -1,0 +1,127 @@
+* { box-sizing: border-box }
+body {
+  --hover: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font: 14px/1.45 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+#app { display:grid; grid-template-columns:272px minmax(0,1fr); height:100dvh; overflow:hidden }
+#workspace { display:flex; flex-direction:column; height:100dvh; min-width:0 }
+[data-snapshot] #app { display:block; height:auto }
+.measure { position:absolute; visibility:hidden }
+.canvas { flex:1; min-height:0 }
+header {
+  display:flex; align-items:center; gap:6px; height:60px; padding:0 18px; flex-shrink:0;
+  background:var(--surface); border-bottom:1px solid var(--border)
+}
+#title { margin:0 4px 0 2px; flex:1; font-size:15px; font-weight:650; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+header button { display:grid; place-items:center; width:36px; height:38px; flex:none; border-radius:8px;
+  border:0; background:transparent; color:inherit; cursor:pointer }
+header button svg { width:18px }
+header button:hover { background:var(--hover) }
+header button[aria-pressed=true] { color:var(--accent) }
+header .compare-toggle {
+  width:auto; height:auto; padding:7px 10px; border-radius:7px; border:1px solid var(--border);
+  font:inherit; font-size:13px; font-weight:550
+}
+header .compare-toggle[aria-pressed=true] { border-color:var(--accent); background:var(--hover) }
+@media (max-width:899px) {
+  #app { display:block }
+  #workspace > header { padding-left:46px }
+}
+.canvas .react-flow { --xy-background-color: var(--bg); background: var(--bg); --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--hover); --xy-controls-button-border-color: var(--border) }
+.react-flow .react-flow__controls, .react-flow .react-flow__minimap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 2px 8px #0003; overflow: hidden; margin: 18px;
+}
+.badge { display: inline-flex; gap: 9px; align-items: center; font-size: 13px; font-weight: 600; color: var(--fg) }
+.badge i { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; color: var(--bg); background: var(--tone) }
+.badge svg { width: 63%; height: 63%; stroke-width: 2 }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+  padding: 15px 16px 16px; width: 234px; white-space: pre-line;
+  overflow-wrap: anywhere; box-shadow: 0 3px 10px #0002;
+}
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.meta > span + span { color: var(--muted); font: 12px ui-monospace, monospace }
+.card strong { display: block; font-size: 17px; font-weight: 650; margin-top: 12px; letter-spacing: -.3px }
+.card p { margin: 4px 0 0; font-size: 14px; color: var(--muted); letter-spacing: -.2px }
+.card:where(:has(> strong):has(> p)) { min-height:126px }
+.card.compact { display:flex; align-items:center; gap:10px; padding:12px 15px }
+.card.compact .badge { flex:none }
+.card.compact > div > :first-child { margin-top:0 }
+
+.canvas:not(.linework) .card.compact:not(.off, .hit) { border-color:color-mix(in srgb,var(--tone) 45%,var(--border)) }
+.card.hit { border-color: color-mix(in srgb, var(--tone) 70%, var(--border)) }
+.canvas:not(.linework) .card.compact.hit { box-shadow:0 0 0 1px var(--tone); background:color-mix(in srgb,var(--tone) 8%,var(--surface)) }
+.card.off, .folder.off .folder-face { border-style: dashed; border-color: var(--muted) }
+.react-flow__node.dim { opacity: .43 }
+.card:hover, .selected .card, .react-flow__node:focus-visible .card { border-color: var(--tone); box-shadow: 0 0 0 1px var(--tone) }
+.card .react-flow__handle { width: 8px; height: 8px; background: var(--bg); border: 2px solid var(--line); opacity: 0 }
+.card:hover .react-flow__handle, .selected .react-flow__handle { opacity: 1 }
+.react-flow .react-flow__controls-button { width: 34px; height: 34px; padding: 8px; color: var(--fg) }
+.react-flow .react-flow__minimap { box-sizing: content-box }
+.react-flow .react-flow__attribution { font-size: 9px; background: transparent }
+.react-flow .react-flow__attribution a { color: var(--muted) }
+@media (max-width: 650px) {
+  header { padding: 0 4px; gap: 0 }
+  header .compare-toggle { font-size:12px; padding:6px 7px; margin-right:4px }
+}
+
+.react-flow__node-lane { pointer-events:none !important }
+.lane .card { min-height:100px; pointer-events:auto; cursor:pointer; height:var(--header); border-color:color-mix(in srgb,var(--tone) 24%,var(--border)) }
+.lane .card:hover, .selected .lane .card { border-color:var(--tone) }
+.lane .card strong { margin-top:10px }
+.lane .card p { color:var(--muted) }
+.lifeline {
+  position:absolute; left:calc(50% - .75px); top:var(--header); bottom:35px; width:1.5px; opacity:.55;
+  background:repeating-linear-gradient(to bottom,var(--tone) 0 5px, transparent 5px 10px);
+}
+.endpoint {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%); border:1px solid var(--border);
+  border-radius:12px; padding:7px 14px; display:flex; gap:8px; align-items:center;
+  font-weight:600; background:var(--surface); color:var(--fg); white-space:nowrap;
+}
+.endpoint svg { color:var(--tone) }
+.signal, .react-flow__node-lane { transition:opacity 140ms }
+.signal { cursor:pointer }
+.signal .mf-number { fill:color-mix(in srgb,var(--ink) 18%,var(--bg)); stroke:color-mix(in srgb,var(--ink) 50%,var(--bg)) }
+.signal .sequenceNumber { fill:var(--fg); font:700 12px system-ui,sans-serif }
+.message-label {
+  display:flex; justify-content:center; align-items:center; width:100%; height:100%; font-size:15px;
+  color:var(--fg); letter-spacing:-.25px;
+}
+.message-label.internal { justify-content:start }
+.message-label.left { justify-content:end }
+.message-label b { font-weight:550; background:var(--bg); border-radius:6px; padding:1px 3px }
+.signal:hover b { color:var(--ink) }
+.bands { position:absolute; top:0; left:0; pointer-events:none }
+.bands > div { position:absolute; left:0; width:100% }
+.tint { opacity:.4; border-radius:0 0 10px 10px; z-index:-1 }
+.branch {
+  --frame:color-mix(in srgb,var(--warning) 50%,var(--border)); --radius:14px;
+  display:flex; align-items:flex-start; gap:10px; padding:6px 10px; font-size:14px; font-weight:600;
+  background:color-mix(in srgb,var(--warning) 5%,transparent); border-inline:1px solid var(--frame);
+  border-top:1px dashed var(--frame);
+}
+.branch.first { border-top-style:solid; border-radius:var(--radius) var(--radius) 0 0 }
+.branch.last { border-bottom:1px solid var(--frame); border-bottom-left-radius:var(--radius); border-bottom-right-radius:var(--radius) }
+.branch span { background:var(--bg); line-height:1.5 }
+.branch b { background:var(--warning); color:var(--bg); border-radius:6px; padding:2px 9px; font-size:12px }
+
+.react-flow__node-native { pointer-events:none !important }
+.react-flow__node-native img { display:block; width:100%; height:100%; user-select:none }
+.react-flow__node-lane .lane { position:relative; width:234px }
+.endpoint { max-width:100% }
+.endpoint span { overflow:hidden; text-overflow:ellipsis }
+.endpoint svg, .branch b { flex-shrink:0 }
+.message-label b, .branch span { white-space:pre-line; overflow-wrap:anywhere }
+.measure .message-label { height:auto }
+dialog { color:var(--fg); padding:0; width:min(760px,94vw); background:var(--surface); border:1px solid var(--border); border-radius:14px }
+dialog::backdrop { background:#0009 }
+dialog header { justify-content:space-between }
+dialog pre { overflow:auto; padding:20px; margin:0; max-height:65vh; color:var(--fg); font:14px/1.7 ui-monospace,monospace }
+.render-status { margin:auto; padding:20px; max-width:90vw; overflow-wrap:anywhere }

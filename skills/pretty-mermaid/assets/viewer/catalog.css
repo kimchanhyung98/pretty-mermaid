@@ -1,0 +1,65 @@
+#menu, #backdrop { display:none }
+#catalog {
+  display:flex; flex-direction:column; height:100dvh; min-height:0; min-width:0; overflow-wrap:anywhere;
+  background:var(--surface); border-right:1px solid var(--border); color:var(--fg);
+}
+#catalog .brand {
+  flex:0 0 60px; padding:0 18px; display:flex; align-items:center; gap:10px;
+  font-size:17px; font-weight:700; border-bottom:1px solid var(--border);
+}
+#catalog .brand svg { color:var(--accent) }
+#catalog .brand span {
+  margin-left:auto; background:var(--hover); color:var(--accent); font-size:12px;
+  font-weight:600; border-radius:6px; padding:2px 7px; font-variant-numeric:tabular-nums
+}
+#catalog :is(.palette,.langs) { display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:dense; gap:6px; margin:16px 12px }
+#catalog .langs { margin-top:-6px }
+#catalog :is(.palette,.langs) button {
+  display:flex; align-items:center; justify-content:flex-start; gap:5px;
+  background:none; font:inherit; font-size:12px; font-weight:550; letter-spacing:-.2px; color:var(--fg);
+  border-radius:7px; border:1px solid var(--border); padding:7px 4px; cursor:pointer;
+}
+#catalog .langs button { justify-content:center }
+#catalog .palette button::before {
+  content:''; width:20px; height:17px; border-radius:4px;
+  background:linear-gradient(var(--tile-accent) 0 0) 4px 4px/12px 3px,
+    linear-gradient(var(--tile-result) 0 0) 4px 10px/5px 3px,
+    linear-gradient(var(--tile-warning) 0 0) 11px 10px/5px 3px, var(--tile-bg);
+  background-repeat:no-repeat; outline:1px solid color-mix(in srgb,var(--line) 30%,transparent)
+}
+#catalog .palette button[data-id$="dark"] { grid-column:1 }
+#catalog .palette button[data-id$="light"] { grid-column:2 }
+#catalog :is(.palette,.langs) button:hover, #catalog nav :is(a,summary):hover { background:var(--hover) }
+#catalog :is(.palette,.langs) button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); background:var(--hover) }
+#catalog .search {
+  margin:0 12px 12px; display:flex; align-items:center; gap:8px; padding:8px 10px;
+  border:1px solid var(--border); background:var(--bg); border-radius:8px; color:var(--muted)
+}
+#catalog .search:focus-within { border-color:var(--accent) }
+#catalog input { background:none; border:none; outline:none; padding:0; color:var(--fg); font:inherit; width:100%; font-size:13px }
+#catalog input::placeholder { color:var(--muted) }
+#catalog nav { flex:1; overflow-y:auto; min-height:0; padding:4px 10px 28px; color:var(--muted); scrollbar-width:thin; font-size:13px }
+#catalog h2 { font-size:12px; margin:16px 10px 5px; font-weight:650 }
+#catalog h2:first-child { margin-top:3px }
+#catalog nav :is(a,summary) { display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--fg); padding:8px 12px; font-weight:500; font-size:14px; border-radius:7px; cursor:pointer }
+#catalog nav [data-number]::before { content:attr(data-number); font:12px ui-monospace,monospace; color:var(--muted) }
+#catalog summary::-webkit-details-marker { display:none }
+#catalog summary::after {
+  content:''; width:6px; height:6px; border:solid var(--muted); border-width:0 1.5px 1.5px 0;
+  margin:0 3px 0 auto; transform:rotate(-45deg)
+}
+#catalog details[open] summary::after { transform:rotate(45deg) }
+#catalog .guide-menu[open] { margin-bottom:8px }
+#catalog .guide-section { margin-left:24px; padding:6px 12px; font-size:13px }
+#catalog .guide-section::after { content:attr(data-count); margin-left:auto; color:var(--muted); font-size:12px }
+#catalog .guide-section[data-active] { color:var(--accent); font-weight:650 }
+#catalog .guide-page { margin-left:38px; padding:6px 10px; color:var(--muted); font-size:13px; word-break:keep-all }
+#catalog nav a[aria-current] { background:var(--hover); color:var(--accent); font-weight:650 }
+#catalog nav a[aria-current]::before { color:inherit }
+@media (max-width:899px) {
+  #catalog { position:fixed; inset:0 auto 0 0; width:min(286px,89vw); z-index:22; display:none }
+  #menu[aria-expanded=true] ~ #catalog { display:flex }
+  #menu[aria-expanded=true] ~ #backdrop { display:block; position:fixed; inset:0; background:#0007; z-index:21 }
+  #menu { display:grid; place-items:center; position:fixed; left:5px; top:11px; width:35px; height:38px; z-index:10;
+          background:none; border:0; color:var(--fg); cursor:pointer }
+}

@@ -1,0 +1,37 @@
+/* Measure the tab and body together so long role names can widen the card. */
+.card.folder {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 0; border: 0; min-height: 0; width: max-content; min-width: 112px; max-width: 246px;
+  background: none; box-shadow: none; line-height: 1.4;
+}
+.folder-tab {
+  max-width: 100%; padding: 2px 9px; border-radius: 4px 4px 0 0;
+  background: var(--tone); color: var(--tabInk); font-size: 12px; font-weight: 700;
+}
+.folder.solo .folder-tab { width:100%; text-align:center; border-radius:4px; padding:8px 12px }
+.folder-face {
+  position: relative; width: 100%; padding: 7px 14px 8px 15px; background: var(--surface);
+  border: 1px solid var(--border); border-left: 0; border-radius: 0 4px 4px 4px;
+}
+.folder-face::before { content: ''; position: absolute; inset: -1px auto -1px 0; width: 4px; background: var(--tone) }
+.folder-tab + .folder-face::before { border-bottom-left-radius: 4px }
+.folder .react-flow__handle-top { top: var(--tab-gap, 0) }
+.folder:not(:has(.folder-tab)) .folder-face { text-align: center; padding: 10px 12px 10px 16px; border-radius: 0 3px 3px 0 }
+.folder-face strong { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: normal }
+.folder-face p { margin: 0; color: var(--tone); font-size: 12px; letter-spacing: normal }
+.folder.hit .folder-face { background: color-mix(in srgb, var(--tone) 17%, var(--bg)) }
+.folder.hit .folder-face, .folder:hover .folder-face, .selected .folder .folder-face,
+.react-flow__node:focus-visible .folder .folder-face { border-color: var(--tone) }
+.folder.off .folder-face p { color: var(--fg) }
+
+/* Keep the same sequence header and branch label dimensions in the viewer and exports. */
+.react-flow__node-lane .lane:has(.folder), .lane .card.folder { width: 132px; min-height: 0 }
+.lane .folder .folder-face {
+  display: flex; flex-direction: column; justify-content: center; flex: 1 0 auto;
+  min-height: 43px; padding: 8px 10px;
+}
+.lane .folder-face strong { margin: 0; font-size: 14px }
+.lane .folder-face p { color: var(--tone) }
+.lane .folder + .lifeline { bottom: 0 }
+.branch.explorer { --radius: 4px; color: var(--warning) }
+.branch.explorer b { color: var(--tabInk); border-radius: 4px }
