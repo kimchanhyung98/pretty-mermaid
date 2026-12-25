@@ -1,0 +1,37 @@
+skill:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'skills/pretty-mermaid/SKILL.md'
+          - 'skills/pretty-mermaid/{agents,references}/**'
+          - 'skills/pretty-mermaid/assets/*.{json,md,mmd}'
+renderer:
+  - changed-files:
+      - any-glob-to-any-file: 'skills/pretty-mermaid/scripts/**/*.mjs'
+themes:
+  - changed-files:
+      - any-glob-to-any-file: 'skills/pretty-mermaid/assets/themes/**'
+viewer:
+  - changed-files:
+      - any-glob-to-any-file: 'skills/pretty-mermaid/assets/viewer/**'
+guide:
+  - changed-files:
+      - any-glob-to-any-file: ['guide/**', 'README.md']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: 'tests/**'
+repository:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.editorconfig'
+          - '.gitignore'
+          - '.github/pull_request_template.md'
+          - 'AGENTS.md'
+          - 'SECURITY.md'
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'skills/pretty-mermaid/scripts/package{,-lock}.json'
+          - '.github/dependabot.yml'
+github_actions:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/workflows/**', '.github/labeler.yml']
