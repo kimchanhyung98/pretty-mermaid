@@ -33,6 +33,8 @@ node "$SKILL_DIR/scripts/render.mjs" --lang en --format png --out docs/diagrams 
   The default is two tabs, or one on systems with at most two CPUs or less than 8 GiB of memory.
 - Check that the output belongs to the diagram being edited before using `--replace`.
   With this flag, the renderer skips files whose inputs, settings, renderer, and content still match.
+  Gantt charts with a visible today marker and HTML demos that include them are rendered again to show the current time.
+  Use `todayMarker off` to hide the marker and reuse cached output.
 - Concurrent renders to the same directory publish files and update the cache one job at a time.
   Without `--replace`, the first job to publish a filename keeps it and the next reports a conflict.
   With `--replace`, only regular files can be replaced.

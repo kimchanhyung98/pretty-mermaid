@@ -56,7 +56,7 @@ function rendererHash() {
   const hash = createHash('sha256')
   for (const dir of [scripts, assets]) {
     for (const file of readdirSync(dir, { recursive: true }).sort()) {
-      if (/\.(?:mjs|jsx|css|html|json)$/.test(file) && !file.includes('node_modules')) {
+      if (/\.(?:mjs|jsx|css|html|json|txt)$/.test(file) && !file.includes('node_modules')) {
         hash.update(file).update(readFileSync(join(dir, file)))
       }
     }
@@ -76,7 +76,7 @@ export function plan(items, chrome, { files, values, resolved }) {
   const manifest = join(cache, 'output-' + digest(out) + '.json')
   const previous = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
   const outputs = new Set(), names = []
-  function add(name, input) {
+  function add(name, input, cacheable) {
     const path = join(out, name)
     names.push(path)
     if (files.some(f => resolve(f) === path)) throw Error(t('입력과 출력이 같습니다. ', 'Input and output paths match: ') + path)
@@ -87,15 +87,18 @@ export function plan(items, chrome, { files, values, resolved }) {
       if (!values.replace) throw Error(t('기존 파일입니다. ' + path + ' (갱신 시 --replace)',
         'File already exists. Use --replace to update it: ' + path))
       if (!existing.isFile()) throw Error(t('일반 파일만 갱신할 수 있습니다. ', 'Only regular files can be replaced: ') + path)
-      if (prior?.key === key && prior.hash === digest(readFileSync(path))) return
+      if (cacheable && prior?.key === key && prior.hash === digest(readFileSync(path))) return
     }
     outputs.add(name)
     previous[name] = { key }
   }
   const sources = items.map(({ id, source, lang }) => [id, source, lang])
-  if (formats.has('html')) add('index.html', sources)
-  for (const pair of sources) {
-    for (const format of formats) if (format !== 'html') add(pair[0] + '.' + format, pair)
+  // Mermaid positions the Gantt marker at the current instant, even within the same day.
+  const cacheable = items.map(({ diagram, source }) =>
+    diagram !== 'gantt' || /^\s*todayMarker[ \t]+off\s*$/m.test(source))
+  if (formats.has('html')) add('index.html', sources, cacheable.every(Boolean))
+  for (const [i, pair] of sources.entries()) {
+    for (const format of formats) if (format !== 'html') add(pair[0] + '.' + format, pair, cacheable[i])
   }
   return { names, outputs, manifest, entries: previous }
 }

@@ -51,6 +51,23 @@ test('PNG만 준비하는 동안 다른 작업이 갱신한 HTML을 캡처용 �
   assert.deepEqual(fs.readdirSync(out).sort(), ['index.html', 'second.png'])
 })
 
+test('간트의 현재 시각 표시가 있는 그림과 이를 포함한 HTML만 다시 만든다', async t => {
+  const { root, out } = workspace(t)
+  const options = { files: [], values: { out, replace: true }, resolved: { format: 'html,png,svg', theme: 'dark' } }
+  const items = [
+    { id: 'live', diagram: 'gantt', source: 'gantt\n  Launch :2026-12-24, 6d' },
+    { id: 'custom', diagram: 'gantt', source: 'gantt\n  todayMarker stroke:red\n  Launch :2026-12-24, 6d' },
+    { id: 'fixed', diagram: 'gantt', source: 'gantt\n  todayMarker off\n  Launch :2026-12-24, 6d' },
+    { id: 'flow', diagram: 'flowchart', source: 'flowchart TD\n  A --> B' },
+  ]
+  const stage = fs.mkdtempSync(join(root, 'render-'))
+  const { outputs } = plan(items, 'chrome', options)
+  for (const name of outputs) fs.writeFileSync(join(stage, name), name)
+  await publish(items, 'chrome', options, stage, outputs)
+  assert.deepEqual(plan(items, 'chrome', options).outputs,
+    new Set(['index.html', 'live.png', 'live.svg', 'custom.png', 'custom.svg']))
+})
+
 test('같은 경로에 동시 게시하면 먼저 생성된 결과만 보존한다', async t => {
   const { out, batch } = workspace(t)
   const first = batch({ common: 'A' })

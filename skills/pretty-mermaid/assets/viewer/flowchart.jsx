@@ -61,11 +61,19 @@ export function flowchartLayout(graph, elements, theme) {
     const tabGap = tab && tab.offsetWidth < box.width / 2 - 4 ? tab.offsetHeight + 'px' : undefined
     g.setNode(id, { width: box.width, height: Math.ceil(box.height), tabGap })
   })
+  // On vertical branches, React Flow centers labels halfway to the other endpoint.
+  // Reserve twice their width in Dagre so neighboring labels still clear each other.
+  const vertical = !['LR', 'RL'].includes(graph.direction)
+  const labeled = graph.edges.filter(e => e.label)
+  const outgoing = Map.groupBy(labeled, e => e.source)
+  const incoming = Map.groupBy(labeled, e => e.target)
   let labelIndex = graph.nodes.length
   for (const e of graph.edges) {
     const label = e.label ? elements[labelIndex++] : null
-    // Reserve space in Dagre for the label that React Flow centers on the edge.
-    g.setEdge(e.source, e.target, label ? { width: label.offsetWidth, height: label.offsetHeight, labelpos: 'c' } : {}, e.id)
+    const branch = label && vertical && (outgoing.get(e.source).length > 1 || incoming.get(e.target).length > 1)
+    g.setEdge(e.source, e.target, label ? {
+      width: label.offsetWidth * (branch ? 2 : 1), height: label.offsetHeight, labelpos: 'c',
+    } : {}, e.id)
   }
   dagre.layout(g)
   // Align card tops in each row because orthogonal edges turn halfway between cards.

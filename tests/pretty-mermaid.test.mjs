@@ -180,7 +180,16 @@ test('React 프로젝트에 설치해도 HTML과 PNG, SVG에 같은 흐름도가
   await page.waitForSelector('.canvas .card')
   assert.deepEqual(errors, [])
   assert.equal(await page.locator('.canvas .card').count(), 2)
-  assert.match(await page.locator('#licenses').textContent(), /^scheduler \d/m)
+  const licenses = await page.locator('#licenses').textContent()
+  assert.match(licenses, /^scheduler \d/m)
+  for (const owner of ['Khan Academy', 'iamkun', 'The Cytoscape Consortium']) assert.ok(licenses.includes(owner), owner)
+  // Mermaid와 내장 파서가 실제로 묶은 버전은 설치된 의존성 버전과 다를 수 있다.
+  const { version } = JSON.parse(readFileSync(join(modules, 'mermaid/package.json'), 'utf8'))
+  assert.ok(licenses.includes('Third-party notices for mermaid@' + version + ' '))
+  const map = readFileSync(join(modules, 'mermaid/dist/mermaid.min.js.map'), 'utf8')
+  const bundled = new Set([...map.matchAll(/\.pnpm\/([^/]+)\//g)].map(m => m[1].split('_')[0].replace('+', '/')))
+  assert.ok(bundled.size > 0)
+  for (const name of bundled) assert.ok(licenses.includes('\n' + name + '\n'), name)
 })
 
 test('한글 파일명에서 만든 ID는 공유 주소의 인코딩과 자모 조합에 관계없이 같은 그림을 연다', async t => {
@@ -345,6 +354,33 @@ test('여섯 테마에서 선택 입력과 도형, 기술명, 트리맵 수치�
         const expected = id === 'system' ? ['Node.js', 'PostgreSQL'] : id === 'tree' ? ['설정', '8'] : ['보안', '인증', '토큰 확인']
         for (const label of expected) assert.ok(result.labels.includes(label), [theme, id, label, result.labels].join(' '))
       }
+    }
+  }
+})
+
+test('여섯 테마에서 긴 분기와 합류 문구의 배경이 겹치지 않는다', async t => {
+  render('branches', {
+    split: 'flowchart TD\n A["Decision | Access?"] -->|Allow when authorized| B["Result | Allow"]\n A -->|Deny when unauthorized| C["Issue | Deny"]',
+    merge: 'flowchart BT\n A[가입] -->|새 계정 등록이 완료된 경우| C[로그인]\n B[복구] -->|기존 계정의 비밀번호를 변경한 경우| C',
+  }, ['--format', 'html,svg'])
+  const page = await offlinePage(t)
+  const check = async (root, name) => {
+    const labels = root.locator('.react-flow__edge-textbg')
+    await labels.nth(1).waitFor()
+    const boxes = await labels.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect()).sort((a, b) => a.x - b.x))
+    assert.equal(boxes.length, 2)
+    assert.ok(boxes[0].right < boxes[1].left, name + ' ' + (boxes[1].left - boxes[0].right))
+  }
+  for (const id of ['split', 'merge']) {
+    await page.goto(pathToFileURL(join(cwd, 'branches', id + '.svg')).href)
+    await check(page, id)
+  }
+  await page.goto(pathToFileURL(join(cwd, 'branches/index.html')).href)
+  for (const theme of Object.keys(themes)) {
+    await page.locator(`#catalog button[data-id="${theme}"]`).click()
+    for (const id of ['split', 'merge']) {
+      await page.evaluate(id => { location.hash = id }, id)
+      await check(page.locator(`html[data-theme="${theme}"] .canvas[data-id="${id}"]`), theme + ' ' + id)
     }
   }
 })

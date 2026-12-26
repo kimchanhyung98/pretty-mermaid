@@ -100,7 +100,6 @@ export async function viewer(graphs, { elk, icons }, resolved, { runtime, requir
     .replace('/* STYLE */', () => output('.css'))
     .replace('/* VIEWER */', () => output('.js').replace(/<\/script/gi, '<\\/script'))
     .replace('<!-- DATA -->', () => data)
-    .replace('</body>', () => '<script type="text/plain" id="licenses">' + notices.replaceAll('<', '&lt;') + '</script></body>')
 
   return snapshot => {
     if (snapshot) return template.replace('<html lang=', '<html data-snapshot lang=')
@@ -114,6 +113,9 @@ export async function viewer(graphs, { elk, icons }, resolved, { runtime, requir
       icons.length && 'mermaid.registerIconPacks(' + JSON.stringify(icons) + ')',
     ].filter(Boolean).join('\n;\n')
     const packed = gzipSync(library, { level: 4 }).toString('base64')
+    // The prebuilt Mermaid engine's dependencies are invisible to esbuild's metafile.
+    const licenses = notices + '\n\n' + readFileSync(join(assets, 'mermaid-notices.txt'), 'utf8')
     return template.replace('<!-- MERMAID -->', '<script id="engine" type="application/gzip">' + packed + '</script>')
+      .replace('</body>', () => '<script type="text/plain" id="licenses">' + licenses.replaceAll('<', '&lt;') + '</script></body>')
   }
 }
