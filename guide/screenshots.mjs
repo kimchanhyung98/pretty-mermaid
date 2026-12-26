@@ -49,10 +49,10 @@ async function captureLanguage(browser, directory, lang) {
   const images = lang === 'ko' ? join(directory, 'images', 'ko') : join(directory, 'images')
   await mkdir(images, { recursive: true })
   const output = name => ({ path: join(images, name + '.webp'), type: 'webp', quality: 94 })
-  const page = await browser.newPage({ ...contextOptions, viewport: { width: 1260, height: 590 } })
+  const page = await browser.newPage({ ...contextOptions, viewport: { width: 1360, height: 1260 } })
   try {
     const url = pathToFileURL(join(directory, 'index.html')).href
-    async function open(theme, id) {
+    async function captureDiagram(name, theme, id) {
       await page.goto(`${url}?lang=${lang}&theme=${theme}#${id}`)
       const nodes = page.locator(`.canvas[data-id="${id}"] .react-flow__node`)
       await nodes.first().waitFor()
@@ -61,18 +61,7 @@ async function captureLanguage(browser, directory, lang) {
         await Promise.all(Array.from(document.images, img => img.decode()))
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
       })
-      return nodes
-    }
-
-    await open('dark', 'rollout')
-    await page.screenshot(output('preview'))
-    const sheet = await themeSheet(page)
-    await sheet.screenshot(output('themes'))
-
-    // 줌 도구와 미니맵을 제외하고 실제 노드 범위에 여백을 더한다.
-    await page.setViewportSize({ width: 1360, height: 1260 })
-    for (const [name, theme, id] of diagrams) {
-      const nodes = await open(theme, id)
+      // Crop to the diagram with padding so the guide controls stay out of the image.
       const clip = await nodes.evaluateAll(elements => {
         const boxes = elements.map(el => el.getBoundingClientRect())
         const x = Math.floor(Math.min(...boxes.map(b => b.left))) - 20
@@ -87,6 +76,11 @@ async function captureLanguage(browser, directory, lang) {
       })
       await page.screenshot({ ...output(name), clip })
     }
+
+    await captureDiagram('preview', 'dark', 'rollout')
+    const sheet = await themeSheet(page)
+    await sheet.screenshot(output('themes'))
+    for (const [name, theme, id] of diagrams) await captureDiagram(name, theme, id)
   } finally {
     await page.close()
   }

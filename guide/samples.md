@@ -2,9 +2,9 @@
 
 **English** | [한국어](samples.ko.md)
 
-[Open the full guide](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en)
+[Open the full guide](https://mermaid.chanhyung.kim/?lang=en)
 
-The [00 Design guide](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#guide) shows examples of optional fields, roles, states, shapes, links, text, and layout.
+The [00 Design guide](https://mermaid.chanhyung.kim/?lang=en#guide) shows examples of optional fields, roles, states, shapes, links, text, and layout.
 The guide opens in English by default.
 Select **한국어** in the sidebar to view the same example in Korean.
 Pick an example in the sidebar and select **Compare** to see the same source drawn both ways.
@@ -18,7 +18,7 @@ The legacy state diagram is redrawn as `stateDiagram-v2`.
 
 ## Flows and interactions
 
-### [Flowchart LR · Staged rollout decision](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#rollout)
+### [Flowchart LR · Staged rollout decision](https://mermaid.chanhyung.kim/?lang=en#rollout)
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
     B -->|"No"| D["Issue | Restore the previous version | Stop sending requests to the new one"]
 ```
 
-### [Flowchart TD · Release approval flow](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#approval)
+### [Flowchart TD · Release approval flow](https://mermaid.chanhyung.kim/?lang=en#approval)
 
 ```mermaid
 flowchart TD
@@ -42,7 +42,7 @@ flowchart TD
     D -.->|"More errors"| G["Issue | Roll back | Restore the previous version"]
 ```
 
-### [Tabs and color bars · Cards with and without tabs](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#optional)
+### [Tabs and color bars · Cards with and without tabs](https://mermaid.chanhyung.kim/?lang=en#optional)
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ flowchart LR
     B -->|"No"| D[" | Missed | No damage"]:::off
 ```
 
-### [Grouped flowchart · Service overview](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#services)
+### [Grouped flowchart · Service overview](https://mermaid.chanhyung.kim/?lang=en#services)
 
 ```mermaid
 flowchart TD
@@ -74,7 +74,7 @@ flowchart TD
     order -.->|Async| queue
 ```
 
-### [ELK flowchart · Build pipeline](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#elk)
+### [ELK flowchart · Build pipeline](https://mermaid.chanhyung.kim/?lang=en#elk)
 
 ```mermaid
 flowchart-elk LR
@@ -93,7 +93,7 @@ flowchart-elk LR
     E -->|Fail| H[Request changes]
 ```
 
-### [Sequence · Deployment request and response](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#deploy)
+### [Sequence · Deployment request and response](https://mermaid.chanhyung.kim/?lang=en#deploy)
 
 ```mermaid
 sequenceDiagram
@@ -114,7 +114,7 @@ sequenceDiagram
     end
 ```
 
-### [Sequence branches · Status checks and retries](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#sequence)
+### [Sequence branches · Status checks and retries](https://mermaid.chanhyung.kim/?lang=en#sequence)
 
 ```mermaid
 sequenceDiagram
@@ -135,7 +135,7 @@ sequenceDiagram
     end
 ```
 
-### [Swimlane · Handoff from development to operations](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#swimlane)
+### [Swimlane · Handoff from development to operations](https://mermaid.chanhyung.kim/?lang=en#swimlane)
 
 ```mermaid
 swimlane-beta LR
@@ -148,7 +148,7 @@ swimlane-beta LR
     B --> C
 ```
 
-### [State · Release lifecycle](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#state)
+### [State · Release lifecycle](https://mermaid.chanhyung.kim/?lang=en#state)
 
 ```mermaid
 stateDiagram-v2
@@ -164,7 +164,7 @@ stateDiagram-v2
     Archive --> [*]
 ```
 
-### [ZenUML · Deployment history lookup](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#zenuml)
+### [ZenUML · Deployment history lookup](https://mermaid.chanhyung.kim/?lang=en#zenuml)
 
 ```mermaid
 zenuml
@@ -178,7 +178,7 @@ zenuml
 
 ## Data and systems
 
-### [Architecture · Game server setup](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#architecture)
+### [Architecture · Game server setup](https://mermaid.chanhyung.kim/?lang=en#architecture)
 
 ```mermaid
 architecture-beta
@@ -196,7 +196,7 @@ architecture-beta
     game:B --> T:cache
 ```
 
-### [ER diagram · Data model for deployment records](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#records)
+### [ER diagram · Data model for deployment records](https://mermaid.chanhyung.kim/?lang=en#records)
 
 ```mermaid
 erDiagram
@@ -226,7 +226,7 @@ erDiagram
     }
 ```
 
-### [Class · Projects and releases](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#classes)
+### [Class · Projects and releases](https://mermaid.chanhyung.kim/?lang=en#classes)
 
 ```mermaid
 classDiagram
@@ -247,7 +247,7 @@ classDiagram
     Release "1" *-- "*" Check : requires
 ```
 
-### [Block · Layers of an analysis service](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#block)
+### [Block · Layers of an analysis service](https://mermaid.chanhyung.kim/?lang=en#block)
 
 ```mermaid
 block-beta
@@ -265,7 +265,7 @@ block-beta
     chat --> model
 ```
 
-### [Packet · Bit layout of a request header](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#packet)
+### [Packet · Bit layout of a request header](https://mermaid.chanhyung.kim/?lang=en#packet)
 
 ```mermaid
 packet-beta
@@ -277,7 +277,7 @@ packet-beta
     64-95: "Sent at"
 ```
 
-### [File tree · Folder structure of the skill](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#tree)
+### [File tree · Folder structure of the skill](https://mermaid.chanhyung.kim/?lang=en#tree)
 
 ```mermaid
 treeView-beta
@@ -298,7 +298,7 @@ treeView-beta
             diagram
 ```
 
-### [Event modeling · Deployment history update](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#event)
+### [Event modeling · Deployment history update](https://mermaid.chanhyung.kim/?lang=en#event)
 
 ```mermaid
 eventmodeling
@@ -310,7 +310,7 @@ eventmodeling
 
 ## C4 model
 
-### [System context · Deployment platform and its users](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#context)
+### [System context · Deployment platform and its users](https://mermaid.chanhyung.kim/?lang=en#context)
 
 ```mermaid
 C4Context
@@ -323,7 +323,7 @@ C4Context
     UpdateRelStyle(platform, alert, $offsetX="-33", $offsetY="-14")
 ```
 
-### [Container · Inside the deployment platform](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#containers)
+### [Container · Inside the deployment platform](https://mermaid.chanhyung.kim/?lang=en#containers)
 
 ```mermaid
 C4Container
@@ -336,7 +336,7 @@ C4Container
     UpdateRelStyle(api, db, $offsetX="-16", $offsetY="-8")
 ```
 
-### [Component · Parts of the deploy API](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#components)
+### [Component · Parts of the deploy API](https://mermaid.chanhyung.kim/?lang=en#components)
 
 ```mermaid
 C4Component
@@ -349,7 +349,7 @@ C4Component
     UpdateRelStyle(policy, runner, $offsetX="-36", $offsetY="-14")
 ```
 
-### [Dynamic · Request handling order](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#dynamic)
+### [Dynamic · Request handling order](https://mermaid.chanhyung.kim/?lang=en#dynamic)
 
 ```mermaid
 C4Dynamic
@@ -362,7 +362,7 @@ C4Dynamic
     UpdateRelStyle(web, api, $offsetX="-26", $offsetY="-14")
 ```
 
-### [Deployment · Servers and storage](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#deployment)
+### [Deployment · Servers and storage](https://mermaid.chanhyung.kim/?lang=en#deployment)
 
 ```mermaid
 C4Deployment
@@ -378,7 +378,7 @@ C4Deployment
 
 ## Planning and collaboration
 
-### [Gantt chart · Phased launch schedule](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#gantt)
+### [Gantt chart · Phased launch schedule](https://mermaid.chanhyung.kim/?lang=en#gantt)
 
 ```mermaid
 gantt
@@ -398,7 +398,7 @@ gantt
     Full rollout :milestone, after e, 0d
 ```
 
-### [Timeline · Game development stages](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#timeline)
+### [Timeline · Game development stages](https://mermaid.chanhyung.kim/?lang=en#timeline)
 
 ```mermaid
 timeline
@@ -409,7 +409,7 @@ timeline
     Launch : Season 1
 ```
 
-### [Kanban · Game development board](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#kanban)
+### [Kanban · Game development board](https://mermaid.chanhyung.kim/?lang=en#kanban)
 
 ```mermaid
 kanban
@@ -424,7 +424,7 @@ kanban
         attack[Basic attack]
 ```
 
-### [User journey · First deployment](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#journey)
+### [User journey · First deployment](https://mermaid.chanhyung.kim/?lang=en#journey)
 
 ```mermaid
 journey
@@ -438,7 +438,7 @@ journey
         Check the result: 5: Developer, Operator
 ```
 
-### [Git graph · Feature merge and hotfix](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#git)
+### [Git graph · Feature merge and hotfix](https://mermaid.chanhyung.kim/?lang=en#git)
 
 ```mermaid
 gitGraph
@@ -456,7 +456,7 @@ gitGraph
     merge hotfix tag: "v1.1.1"
 ```
 
-### [Requirement · Release approval rule and test](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#requirement)
+### [Requirement · Release approval rule and test](https://mermaid.chanhyung.kim/?lang=en#requirement)
 
 ```mermaid
 requirementDiagram
@@ -474,7 +474,7 @@ requirementDiagram
 
 ## Statistics and analysis
 
-### [XY chart · Weekly deployments](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#weekly)
+### [XY chart · Weekly deployments](https://mermaid.chanhyung.kim/?lang=en#weekly)
 
 ```mermaid
 xychart-beta
@@ -487,7 +487,7 @@ xychart-beta
     line "Rollbacks" [3, 2, 4, 3, 5, 2, 2, 1]
 ```
 
-### [Pie chart · Deployment results](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#pie)
+### [Pie chart · Deployment results](https://mermaid.chanhyung.kim/?lang=en#pie)
 
 ```mermaid
 pie showData
@@ -497,7 +497,7 @@ pie showData
     "Rolled back" : 6
 ```
 
-### [Radar chart · Before and after process changes](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#radar)
+### [Radar chart · Before and after process changes](https://mermaid.chanhyung.kim/?lang=en#radar)
 
 ```mermaid
 radar-beta
@@ -510,7 +510,7 @@ radar-beta
     min 0
 ```
 
-### [Sankey chart · Collecting and reviewing sources](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#sankey)
+### [Sankey chart · Collecting and reviewing sources](https://mermaid.chanhyung.kim/?lang=en#sankey)
 
 ```mermaid
 sankey-beta
@@ -522,7 +522,7 @@ Review,Revise,20
 Review,Hold,10
 ```
 
-### [Venn diagram · Overlapping areas of impact](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#venn)
+### [Venn diagram · Overlapping areas of impact](https://mermaid.chanhyung.kim/?lang=en#venn)
 
 ```mermaid
 venn-beta
@@ -535,7 +535,7 @@ venn-beta
     union A,B,C: 2
 ```
 
-### [Treemap · Workload by area](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#treemap)
+### [Treemap · Workload by area](https://mermaid.chanhyung.kim/?lang=en#treemap)
 
 ```mermaid
 treemap-beta
@@ -550,7 +550,7 @@ treemap-beta
         "Operations": 19
 ```
 
-### [Quadrant chart · Feature priorities](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#quadrant)
+### [Quadrant chart · Feature priorities](https://mermaid.chanhyung.kim/?lang=en#quadrant)
 
 ```mermaid
 quadrantChart
@@ -567,7 +567,7 @@ quadrantChart
     Full redesign: [0.76,0.20]
 ```
 
-### [Mind map · Ways to analyze a project](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#mindmap)
+### [Mind map · Ways to analyze a project](https://mermaid.chanhyung.kim/?lang=en#mindmap)
 
 ```mermaid
 mindmap
@@ -586,7 +586,7 @@ mindmap
             Documents
 ```
 
-### [Fishbone · Causes of slow responses](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#ishikawa)
+### [Fishbone · Causes of slow responses](https://mermaid.chanhyung.kim/?lang=en#ishikawa)
 
 ```mermaid
 ishikawa-beta
@@ -602,7 +602,7 @@ ishikawa-beta
             Repeated transfers
 ```
 
-### [Cynefin · Decisions by situation](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#cynefin)
+### [Cynefin · Decisions by situation](https://mermaid.chanhyung.kim/?lang=en#cynefin)
 
 ```mermaid
 cynefin-beta
@@ -617,7 +617,7 @@ cynefin-beta
     complex --> complicated : "Evidence found"
 ```
 
-### [Wardley map · Value chain of an analysis service](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#wardley)
+### [Wardley map · Value chain of an analysis service](https://mermaid.chanhyung.kim/?lang=en#wardley)
 
 ```mermaid
 wardley-beta
@@ -632,28 +632,28 @@ wardley-beta
 
 ## Syntax diagrams
 
-### [Railroad · Deploy command](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#railroad)
+### [Railroad · Deploy command](https://mermaid.chanhyung.kim/?lang=en#railroad)
 
 ```mermaid
 railroad-beta
     command = sequence(terminal("deploy"), choice(terminal("test"), terminal("prod")), optional(nonterminal("version")));
 ```
 
-### [Railroad EBNF · Deploy command](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#ebnf)
+### [Railroad EBNF · Deploy command](https://mermaid.chanhyung.kim/?lang=en#ebnf)
 
 ```mermaid
 railroad-ebnf-beta
     command = "deploy", ("test" | "prod"), [version] ;
 ```
 
-### [Railroad ABNF · Deploy command](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#abnf)
+### [Railroad ABNF · Deploy command](https://mermaid.chanhyung.kim/?lang=en#abnf)
 
 ```mermaid
 railroad-abnf-beta
     command = "deploy" ("test" / "prod") [version] ;
 ```
 
-### [Railroad PEG · Deploy command](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#peg)
+### [Railroad PEG · Deploy command](https://mermaid.chanhyung.kim/?lang=en#peg)
 
 ```mermaid
 railroad-peg-beta
@@ -662,7 +662,7 @@ railroad-peg-beta
 
 ## Compatibility and version
 
-### [Legacy flowchart · Old graph syntax](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#graph)
+### [Legacy flowchart · Old graph syntax](https://mermaid.chanhyung.kim/?lang=en#graph)
 
 ```mermaid
 ---
@@ -676,7 +676,7 @@ graph LR
     B -->|No| D[Revise]
 ```
 
-### [Legacy class · Old class syntax](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#classlegacy)
+### [Legacy class · Old class syntax](https://mermaid.chanhyung.kim/?lang=en#classlegacy)
 
 ```mermaid
 ---
@@ -689,7 +689,7 @@ classDiagram
     Release "1" --> "*" Check
 ```
 
-### [Legacy state · Shown as stateDiagram-v2](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#statelegacy)
+### [Legacy state · Shown as stateDiagram-v2](https://mermaid.chanhyung.kim/?lang=en#statelegacy)
 
 ```mermaid
 ---
@@ -705,7 +705,7 @@ stateDiagram
     Live --> [*]
 ```
 
-### [Version info · Mermaid renderer](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#info)
+### [Version info · Mermaid renderer](https://mermaid.chanhyung.kim/?lang=en#info)
 
 ```mermaid
 info

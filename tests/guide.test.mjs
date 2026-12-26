@@ -74,9 +74,9 @@ for (const [lang, file, other, imagesPath, source] of [
   ['en', 'README.md', 'README.ko.md', 'images/', 'guide/samples.md'],
   ['ko', 'README.ko.md', 'README.md', 'images/ko/', 'guide/samples.ko.md'],
 ]) {
-  const base = 'https://kimchanhyung98.github.io/pretty-mermaid/'
   const samples = readSamples(marked).filter(sample => sample.lang === lang)
   test(source + '의 가이드 링크가 원문 언어와 그림 ID를 유지한다', () => {
+    const base = 'https://mermaid.chanhyung.kim/'
     const markdown = readFileSync(new URL('../' + source, import.meta.url), 'utf8')
     const links = []
     marked.walkTokens(marked.lexer(markdown), token => {
@@ -87,6 +87,7 @@ for (const [lang, file, other, imagesPath, source] of [
   })
 
   test(file + ' 상단에서 언어를 전환하고 해당 언어의 예제와 원문을 열 수 있다', () => {
+    const base = 'https://kimchanhyung98.github.io/pretty-mermaid/'
     const readme = readFileSync(new URL('../' + file, import.meta.url), 'utf8')
     const header = readme.split(/^## /m, 1)[0]
     assert.ok(header.includes('href="' + other + '"'))

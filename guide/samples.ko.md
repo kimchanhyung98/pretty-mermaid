@@ -2,9 +2,9 @@
 
 [English](samples.md) | **한국어**
 
-[전체 가이드 열기](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko)
+[전체 가이드 열기](https://mermaid.chanhyung.kim/?lang=ko)
 
-[00 디자인 가이드](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#guide)에서 선택 입력, 역할, 상태, 도형, 연결선, 텍스트, 배치 예제를 볼 수 있다.
+[00 디자인 가이드](https://mermaid.chanhyung.kim/?lang=ko#guide)에서 선택 입력, 역할, 상태, 도형, 연결선, 텍스트, 배치 예제를 볼 수 있다.
 가이드의 기본 언어는 영어이며 이 문서의 링크는 한국어로 열린다.
 사이드바에서 **English**를 선택하면 같은 예제를 영어로 볼 수 있다.
 사이드바에서 예제를 고르고 **Mermaid 비교**를 누르면 같은 원문으로 그린 두 그림이 표시된다.
@@ -18,7 +18,7 @@
 
 ## 흐름과 상호작용
 
-### [흐름도 LR · 단계 배포 결정](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#rollout)
+### [흐름도 LR · 단계 배포 결정](https://mermaid.chanhyung.kim/?lang=ko#rollout)
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
     B -->|"아니요"| D["문제 | 이전 버전 복구 | 새 버전으로 가는 요청 차단"]
 ```
 
-### [흐름도 TD · 배포 승인 흐름](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#approval)
+### [흐름도 TD · 배포 승인 흐름](https://mermaid.chanhyung.kim/?lang=ko#approval)
 
 ```mermaid
 flowchart TD
@@ -42,7 +42,7 @@ flowchart TD
     D -.->|"오류 증가"| G["문제 | 되돌리기 | 직전 버전으로 복구"]
 ```
 
-### [탭과 색 띠 · 탭이 있는 카드와 없는 카드](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#optional)
+### [탭과 색 띠 · 탭이 있는 카드와 없는 카드](https://mermaid.chanhyung.kim/?lang=ko#optional)
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ flowchart LR
     B -->|"아니요"| D[" | 빗나감 | 피해 없음"]:::off
 ```
 
-### [그룹 흐름도 · 서비스 구성](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#services)
+### [그룹 흐름도 · 서비스 구성](https://mermaid.chanhyung.kim/?lang=ko#services)
 
 ```mermaid
 flowchart TD
@@ -74,7 +74,7 @@ flowchart TD
     order -.->|비동기| queue
 ```
 
-### [ELK 흐름도 · 빌드 파이프라인](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#elk)
+### [ELK 흐름도 · 빌드 파이프라인](https://mermaid.chanhyung.kim/?lang=ko#elk)
 
 ```mermaid
 flowchart-elk LR
@@ -93,7 +93,7 @@ flowchart-elk LR
     E -->|실패| H[변경 요청]
 ```
 
-### [시퀀스 · 배포 요청과 응답](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#deploy)
+### [시퀀스 · 배포 요청과 응답](https://mermaid.chanhyung.kim/?lang=ko#deploy)
 
 ```mermaid
 sequenceDiagram
@@ -114,7 +114,7 @@ sequenceDiagram
     end
 ```
 
-### [시퀀스 분기 · 상태 확인과 재시도](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#sequence)
+### [시퀀스 분기 · 상태 확인과 재시도](https://mermaid.chanhyung.kim/?lang=ko#sequence)
 
 ```mermaid
 sequenceDiagram
@@ -135,7 +135,7 @@ sequenceDiagram
     end
 ```
 
-### [스윔레인 · 개발과 운영의 인계](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#swimlane)
+### [스윔레인 · 개발과 운영의 인계](https://mermaid.chanhyung.kim/?lang=ko#swimlane)
 
 ```mermaid
 swimlane-beta LR
@@ -148,7 +148,7 @@ swimlane-beta LR
     B --> C
 ```
 
-### [상태도 · 버전의 생명주기](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#state)
+### [상태도 · 버전의 생명주기](https://mermaid.chanhyung.kim/?lang=ko#state)
 
 ```mermaid
 stateDiagram-v2
@@ -164,7 +164,7 @@ stateDiagram-v2
     Archive --> [*]
 ```
 
-### [ZenUML · 배포 기록 조회](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#zenuml)
+### [ZenUML · 배포 기록 조회](https://mermaid.chanhyung.kim/?lang=ko#zenuml)
 
 ```mermaid
 zenuml
@@ -178,7 +178,7 @@ zenuml
 
 ## 데이터와 시스템
 
-### [아키텍처 · 게임 서버 구성](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#architecture)
+### [아키텍처 · 게임 서버 구성](https://mermaid.chanhyung.kim/?lang=ko#architecture)
 
 ```mermaid
 architecture-beta
@@ -196,7 +196,7 @@ architecture-beta
     game:B --> T:cache
 ```
 
-### [ER 다이어그램 · 배포 기록의 데이터 구조](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#records)
+### [ER 다이어그램 · 배포 기록의 데이터 구조](https://mermaid.chanhyung.kim/?lang=ko#records)
 
 ```mermaid
 erDiagram
@@ -226,7 +226,7 @@ erDiagram
     }
 ```
 
-### [클래스 · 프로젝트와 버전](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#classes)
+### [클래스 · 프로젝트와 버전](https://mermaid.chanhyung.kim/?lang=ko#classes)
 
 ```mermaid
 classDiagram
@@ -247,7 +247,7 @@ classDiagram
     Release "1" *-- "*" Check : requires
 ```
 
-### [블록 · 분석 서비스의 계층](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#block)
+### [블록 · 분석 서비스의 계층](https://mermaid.chanhyung.kim/?lang=ko#block)
 
 ```mermaid
 block-beta
@@ -265,7 +265,7 @@ block-beta
     chat --> model
 ```
 
-### [패킷 · 요청 헤더의 비트 배치](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#packet)
+### [패킷 · 요청 헤더의 비트 배치](https://mermaid.chanhyung.kim/?lang=ko#packet)
 
 ```mermaid
 packet-beta
@@ -277,7 +277,7 @@ packet-beta
     64-95: "전송 시각"
 ```
 
-### [파일 트리 · 스킬의 폴더 구조](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#tree)
+### [파일 트리 · 스킬의 폴더 구조](https://mermaid.chanhyung.kim/?lang=ko#tree)
 
 ```mermaid
 treeView-beta
@@ -298,7 +298,7 @@ treeView-beta
             diagram
 ```
 
-### [이벤트 모델링 · 배포 이력 갱신](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#event)
+### [이벤트 모델링 · 배포 이력 갱신](https://mermaid.chanhyung.kim/?lang=ko#event)
 
 ```mermaid
 eventmodeling
@@ -310,7 +310,7 @@ eventmodeling
 
 ## C4 모델
 
-### [시스템 컨텍스트 · 배포 플랫폼과 사용자](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#context)
+### [시스템 컨텍스트 · 배포 플랫폼과 사용자](https://mermaid.chanhyung.kim/?lang=ko#context)
 
 ```mermaid
 C4Context
@@ -323,7 +323,7 @@ C4Context
     UpdateRelStyle(platform, alert, $offsetX="-22", $offsetY="-14")
 ```
 
-### [컨테이너 · 배포 플랫폼 내부](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#containers)
+### [컨테이너 · 배포 플랫폼 내부](https://mermaid.chanhyung.kim/?lang=ko#containers)
 
 ```mermaid
 C4Container
@@ -336,7 +336,7 @@ C4Container
     UpdateRelStyle(api, db, $offsetX="-10", $offsetY="-8")
 ```
 
-### [컴포넌트 · 배포 API의 구성](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#components)
+### [컴포넌트 · 배포 API의 구성](https://mermaid.chanhyung.kim/?lang=ko#components)
 
 ```mermaid
 C4Component
@@ -349,7 +349,7 @@ C4Component
     UpdateRelStyle(policy, runner, $offsetX="-22", $offsetY="-14")
 ```
 
-### [동적 관계 · 요청 처리 순서](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#dynamic)
+### [동적 관계 · 요청 처리 순서](https://mermaid.chanhyung.kim/?lang=ko#dynamic)
 
 ```mermaid
 C4Dynamic
@@ -362,7 +362,7 @@ C4Dynamic
     UpdateRelStyle(web, api, $offsetX="-29", $offsetY="-14")
 ```
 
-### [배포 구조 · 서버와 저장소](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#deployment)
+### [배포 구조 · 서버와 저장소](https://mermaid.chanhyung.kim/?lang=ko#deployment)
 
 ```mermaid
 C4Deployment
@@ -378,7 +378,7 @@ C4Deployment
 
 ## 일정과 협업
 
-### [간트 차트 · 단계별 출시 일정](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#gantt)
+### [간트 차트 · 단계별 출시 일정](https://mermaid.chanhyung.kim/?lang=ko#gantt)
 
 ```mermaid
 gantt
@@ -398,7 +398,7 @@ gantt
     전체 배포 :milestone, after e, 0d
 ```
 
-### [타임라인 · 게임 개발 단계](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#timeline)
+### [타임라인 · 게임 개발 단계](https://mermaid.chanhyung.kim/?lang=ko#timeline)
 
 ```mermaid
 timeline
@@ -409,7 +409,7 @@ timeline
     출시 : 시즌 1
 ```
 
-### [칸반 · 게임 개발 보드](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#kanban)
+### [칸반 · 게임 개발 보드](https://mermaid.chanhyung.kim/?lang=ko#kanban)
 
 ```mermaid
 kanban
@@ -424,7 +424,7 @@ kanban
         attack[기본 공격]
 ```
 
-### [사용자 여정 · 첫 배포 경험](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#journey)
+### [사용자 여정 · 첫 배포 경험](https://mermaid.chanhyung.kim/?lang=ko#journey)
 
 ```mermaid
 journey
@@ -438,7 +438,7 @@ journey
         결과 확인: 5: 개발자, 운영자
 ```
 
-### [Git 그래프 · 기능 병합과 긴급 수정](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#git)
+### [Git 그래프 · 기능 병합과 긴급 수정](https://mermaid.chanhyung.kim/?lang=ko#git)
 
 ```mermaid
 gitGraph
@@ -456,7 +456,7 @@ gitGraph
     merge hotfix tag: "v1.1.1"
 ```
 
-### [요구사항 · 배포 승인 조건과 테스트](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#requirement)
+### [요구사항 · 배포 승인 조건과 테스트](https://mermaid.chanhyung.kim/?lang=ko#requirement)
 
 ```mermaid
 requirementDiagram
@@ -474,7 +474,7 @@ requirementDiagram
 
 ## 통계와 분석
 
-### [XY 차트 · 주별 배포 횟수](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#weekly)
+### [XY 차트 · 주별 배포 횟수](https://mermaid.chanhyung.kim/?lang=ko#weekly)
 
 ```mermaid
 xychart-beta
@@ -487,7 +487,7 @@ xychart-beta
     line "되돌림" [3, 2, 4, 3, 5, 2, 2, 1]
 ```
 
-### [파이 차트 · 배포 결과 비율](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#pie)
+### [파이 차트 · 배포 결과 비율](https://mermaid.chanhyung.kim/?lang=ko#pie)
 
 ```mermaid
 pie showData
@@ -497,7 +497,7 @@ pie showData
     "이전 버전 복구" : 6
 ```
 
-### [레이더 차트 · 배포 절차 개선 전후](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#radar)
+### [레이더 차트 · 배포 절차 개선 전후](https://mermaid.chanhyung.kim/?lang=ko#radar)
 
 ```mermaid
 radar-beta
@@ -510,7 +510,7 @@ radar-beta
     min 0
 ```
 
-### [생키 차트 · 자료 수집과 검토](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#sankey)
+### [생키 차트 · 자료 수집과 검토](https://mermaid.chanhyung.kim/?lang=ko#sankey)
 
 ```mermaid
 sankey-beta
@@ -522,7 +522,7 @@ Review,Revise,20
 Review,Hold,10
 ```
 
-### [벤 다이어그램 · 영향 범위의 교집합](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#venn)
+### [벤 다이어그램 · 영향 범위의 교집합](https://mermaid.chanhyung.kim/?lang=ko#venn)
 
 ```mermaid
 venn-beta
@@ -535,7 +535,7 @@ venn-beta
     union A,B,C: 2
 ```
 
-### [트리맵 · 영역별 작업량](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#treemap)
+### [트리맵 · 영역별 작업량](https://mermaid.chanhyung.kim/?lang=ko#treemap)
 
 ```mermaid
 treemap-beta
@@ -550,7 +550,7 @@ treemap-beta
         "운영": 19
 ```
 
-### [사분면 차트 · 기능 개선 우선순위](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#quadrant)
+### [사분면 차트 · 기능 개선 우선순위](https://mermaid.chanhyung.kim/?lang=ko#quadrant)
 
 ```mermaid
 quadrantChart
@@ -567,7 +567,7 @@ quadrantChart
     전면 개편: [0.76,0.20]
 ```
 
-### [마인드맵 · 프로젝트 분석 관점](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#mindmap)
+### [마인드맵 · 프로젝트 분석 관점](https://mermaid.chanhyung.kim/?lang=ko#mindmap)
 
 ```mermaid
 mindmap
@@ -586,7 +586,7 @@ mindmap
             문서
 ```
 
-### [특성요인도 · 응답 지연의 원인](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#ishikawa)
+### [특성요인도 · 응답 지연의 원인](https://mermaid.chanhyung.kim/?lang=ko#ishikawa)
 
 ```mermaid
 ishikawa-beta
@@ -602,7 +602,7 @@ ishikawa-beta
             반복 전송
 ```
 
-### [키네빈 · 상황별 의사결정](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#cynefin)
+### [키네빈 · 상황별 의사결정](https://mermaid.chanhyung.kim/?lang=ko#cynefin)
 
 ```mermaid
 cynefin-beta
@@ -617,7 +617,7 @@ cynefin-beta
     complex --> complicated : "근거 확보"
 ```
 
-### [워들리 맵 · 분석 서비스의 가치 사슬](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#wardley)
+### [워들리 맵 · 분석 서비스의 가치 사슬](https://mermaid.chanhyung.kim/?lang=ko#wardley)
 
 ```mermaid
 wardley-beta
@@ -632,28 +632,28 @@ wardley-beta
 
 ## 문법 다이어그램
 
-### [철도 다이어그램 · 배포 명령](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#railroad)
+### [철도 다이어그램 · 배포 명령](https://mermaid.chanhyung.kim/?lang=ko#railroad)
 
 ```mermaid
 railroad-beta
     command = sequence(terminal("deploy"), choice(terminal("test"), terminal("prod")), optional(nonterminal("version")));
 ```
 
-### [철도 EBNF · 배포 명령](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#ebnf)
+### [철도 EBNF · 배포 명령](https://mermaid.chanhyung.kim/?lang=ko#ebnf)
 
 ```mermaid
 railroad-ebnf-beta
     command = "deploy", ("test" | "prod"), [version] ;
 ```
 
-### [철도 ABNF · 배포 명령](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#abnf)
+### [철도 ABNF · 배포 명령](https://mermaid.chanhyung.kim/?lang=ko#abnf)
 
 ```mermaid
 railroad-abnf-beta
     command = "deploy" ("test" / "prod") [version] ;
 ```
 
-### [철도 PEG · 배포 명령](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#peg)
+### [철도 PEG · 배포 명령](https://mermaid.chanhyung.kim/?lang=ko#peg)
 
 ```mermaid
 railroad-peg-beta
@@ -662,7 +662,7 @@ railroad-peg-beta
 
 ## 호환성과 버전
 
-### [기존 흐름도 · 이전 그래프 문법](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#graph)
+### [기존 흐름도 · 이전 그래프 문법](https://mermaid.chanhyung.kim/?lang=ko#graph)
 
 ```mermaid
 ---
@@ -676,7 +676,7 @@ graph LR
     B -->|반려| D[수정]
 ```
 
-### [기존 클래스 · 이전 클래스 문법](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#classlegacy)
+### [기존 클래스 · 이전 클래스 문법](https://mermaid.chanhyung.kim/?lang=ko#classlegacy)
 
 ```mermaid
 ---
@@ -689,7 +689,7 @@ classDiagram
     Release "1" --> "*" Check
 ```
 
-### [기존 상태도 · stateDiagram-v2로 호환 표시](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#statelegacy)
+### [기존 상태도 · stateDiagram-v2로 호환 표시](https://mermaid.chanhyung.kim/?lang=ko#statelegacy)
 
 ```mermaid
 ---
@@ -705,7 +705,7 @@ stateDiagram
     Live --> [*]
 ```
 
-### [버전 정보 · 머메이드 렌더러](https://kimchanhyung98.github.io/pretty-mermaid/?lang=ko#info)
+### [버전 정보 · 머메이드 렌더러](https://mermaid.chanhyung.kim/?lang=ko#info)
 
 ```mermaid
 info
