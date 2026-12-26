@@ -6,14 +6,13 @@
 <p align="center"><strong>English</strong> | <a href="README.ko.md" lang="ko">한국어</a></p>
 
 <p align="center">
-  <strong><a href="https://kimchanhyung98.github.io/pretty-mermaid/?lang=en">View live examples</a></strong> ·
-  <a href="https://kimchanhyung98.github.io/pretty-mermaid/?lang=en#guide">Design guide</a> ·
+  <strong><a href="https://mermaid.chanhyung.kim/?lang=en">View examples</a></strong> ·
   <a href="guide/samples.md">Mermaid source</a>
 </p>
 
 Pretty Mermaid is an [Agent Skill](https://agentskills.io/) for adding styled Mermaid diagrams to Markdown documents.
 
-[![A staged rollout with two outcomes in the dark theme](https://kimchanhyung98.github.io/pretty-mermaid/images/preview.webp)](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en&theme=dark#rollout)
+[![A staged rollout with two outcomes in the dark theme](https://mermaid.chanhyung.kim/images/preview.webp)](https://mermaid.chanhyung.kim/?lang=en&theme=dark#rollout)
 
 ## Install
 
@@ -32,9 +31,9 @@ Ask your agent in English or Korean.
 
 The agent embeds a themed PNG in the document and saves the editable Mermaid source (`.mmd`) alongside the image.
 
-## Six themes
+## Themes
 
-[![One diagram node in the dark and light variants of the default, explorer, and linework themes](https://kimchanhyung98.github.io/pretty-mermaid/images/themes.webp)](https://kimchanhyung98.github.io/pretty-mermaid/?lang=en&theme=dark#rollout)
+[![One diagram node in the dark and light variants of the default, explorer, and linework themes](https://mermaid.chanhyung.kim/images/themes.webp)](https://mermaid.chanhyung.kim/?lang=en&theme=dark#rollout)
 
 Compare themes on the demo page and include the theme name in your request.
 See [settings](skills/pretty-mermaid/references/settings.md) and [rendering](skills/pretty-mermaid/references/rendering.md) for more options.
