@@ -11,7 +11,7 @@
     "@mermaid-js/mermaid-zenuml": "0.2.3",
     "@xyflow/react": "12.11.1",
     "esbuild": "0.28.2",
-    "lucide-react": "1.22.0",
+    "lucide-react": "1.95.0",
     "marked": "16.4.2",
     "mermaid": "11.17.2",
     "playwright-core": "1.65.0",
